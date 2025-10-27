@@ -57,6 +57,7 @@ each folder.
 """JumpCloud API v1 example."""
 
 import jcapiv1
+import json
 from jcapiv1.rest import ApiException
 
 API_KEY = "YOUR_API_KEY"
@@ -79,7 +80,7 @@ def list_users():
     """Make an API call to retrieve all system users."""
     try:
         users = API_INSTANCE.systemusers_list(CONTENT_TYPE, ACCEPT)
-        print(users)
+        print(json.dumps(users.to_dict(), indent=2))
     except ApiException as err:
         print("Exception when calling SystemusersApi->systemusers_list: %s\n" % err)
 
@@ -90,7 +91,7 @@ def update_user():
 
     try:
         user = API_INSTANCE.systemusers_put(SYSTEM_USER_ID, CONTENT_TYPE, ACCEPT, body=put_request)
-        print(user)
+        print(json.dumps(user.to_dict(), indent=2))
     except ApiException as err:
         print("Exception when calling SystemusersApi->systemusers_put: %s\n" % err)
 
@@ -106,6 +107,7 @@ if __name__ == "__main__":
 """JumpCloud API v2 example."""
 
 import jcapiv2
+import json
 from jcapiv2.rest import ApiException
 
 API_KEY = "YOUR_API_KEY"
@@ -125,7 +127,7 @@ def get_user_groups():
     """Make an API call to retrieve all user groups."""
     try:
         user_groups = API_INSTANCE.groups_user_list(CONTENT_TYPE, ACCEPT)
-        print(user_groups)
+        print(json.dumps([group.to_dict() for group in user_groups], indent=2))
     except ApiException as err:
         print("Exception when calling UserGroupsApi->groups_user_list: %s\n" % err)
 
